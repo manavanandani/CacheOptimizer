@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Logs and Reports
+reports/
+artifacts/
+*.log
+*.json
+!tests/fixtures/*.json
+!config/*.yaml
+
+# IDEs
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.bak
