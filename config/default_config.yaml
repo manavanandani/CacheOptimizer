@@ -1,0 +1,34 @@
+# CacheOptimizer Default Configuration
+
+# Analysis settings
+analysis:
+  window_days: 30
+  hit_rate_threshold: 85.0
+  max_slow_tasks: 10
+  scan_retention_days: 30
+
+# Hermetic validation standards
+env:
+  required_java: "17"
+  required_python: "3.11"
+  android_home_required: true
+  gradle_wrapper_sha_check: true
+
+# Poison detection thresholds
+poison_detection:
+  strict_mode: true
+  min_divergent_agents: 2
+  max_quarantine_items: 500
+
+# Reporting output defaults
+output:
+  format: "markdown"
+  dir: "reports"
+  slack_notifications: false
+  webhook_url: ""
+
+# Event processing scale
+throughput:
+  buffer_size: 1000
+  threads: 4
+  max_events_per_month: 3000000

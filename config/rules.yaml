@@ -1,0 +1,44 @@
+# Cache Miss Classification Rules for CacheOptimizer
+# This defines how to interpret missReasons from Gradle/Bazel scans.
+
+miss_rules:
+  # Known input/configuration change reasons
+  INPUTS_CHANGED:
+    description: "One or more input files have changed since the last execution."
+    recommendation: "Verify file modification times or content hashes."
+    severity: "MEDIUM"
+
+  NON_CACHEABLE:
+    description: "Task is explicitly marked as non-cacheable (e.g. @DisableCachingByDefault)."
+    recommendation: "Review task architecture; consider making it cacheable if it's slow."
+    severity: "LOW"
+
+  UNKNOWN_INPUTS:
+    description: "Detected source files or build parameters that were not declared as inputs."
+    recommendation: "Ensure all build inputs are correctly declared in Gradle's @Input or @InputFiles."
+    severity: "HIGH"
+
+  OVERLAPPING_OUTPUTS:
+    description: "Multiple tasks share the same output directory, disabling caching for both."
+    recommendation: "Isolate output directories for each unique build task."
+    severity: "CRITICAL"
+
+  NO_OUTPUTS_DECLARED:
+    description: "The task does not declare any output files or directories."
+    recommendation: "Declare @OutputDirectory or @OutputFile for caching to work."
+    severity: "MEDIUM"
+
+  VALIDATION_FAILED:
+    description: "Outputs from the cache failed integrity checks (poison suspect)."
+    recommendation: "Run detect-poison subcommand immediately to quarantine affected agent."
+    severity: "CRITICAL"
+
+  CACHE_BACKEND_ERROR:
+    description: "Failed to communicate with the remote cache server."
+    recommendation: "Check network connectivity and remote cache endpoint availability."
+    severity: "HIGH"
+
+  UNKNOWN:
+    description: "Miss reason could not be determined from the build scan data."
+    recommendation: "Consult full build scan log with --debug for further details."
+    severity: "LOW"
